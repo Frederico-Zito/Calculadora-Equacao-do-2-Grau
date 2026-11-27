@@ -1,0 +1,148 @@
+* {
+    margin: 0px;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: whitesmoke;
+}
+
+header {
+    background-color: rgb(14, 14, 75);
+    color: white;
+    padding: 20px;
+    position: sticky;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 4px solid orange;
+}
+
+header h1 {
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    text-shadow: 1px 1px 1px orange;
+}
+
+header p {
+    line-height: 1.5;
+}
+
+main#card-body {
+    margin: 50px auto 50px auto;
+    width: 100%;
+    max-width: 900px;
+    padding: 20px;
+    box-shadow: 1px 1px 3px black;
+    background-color: white;
+}
+
+section h2 {
+    color: rgb(14, 14, 75);
+    margin: 10px;
+    padding: 10px;
+    border: 1px solid orange;
+}
+
+div.dadosestudante {
+    width: 100%;
+    max-width: 900px;
+}
+
+div.dadosestudante .labelDAES {
+    max-width: 130px;
+    width: 100%;
+}
+
+div.dadosestudante .labelDAEX {
+    max-width: 90px;
+    width: 100%;
+}
+
+div.dadosestudante p {
+    padding: 10px;
+    display: flex;
+}
+
+div.dadosestudante .inputDAES {
+    width: 100%;
+    max-width: 400px;
+}
+
+div.dadosestudante .inputDAEX {
+    width: 100%;
+    max-width: 50px;
+}
+
+div#resultadod {
+    border: 1px solid black;
+    overflow: auto;
+    height: 200px;
+    padding: 20px;
+    margin-bottom: 15px;
+}
+
+div#resultadox {
+    display: flex;
+    gap: 100px;
+    border: 1px solid black;
+    overflow: auto;
+    height: 250px;
+    padding: 20px;
+    margin-bottom: 15px;
+}
+
+div.coluna {
+    border: 2px solid orange;
+    padding: 10px;
+}
+
+div#resultadox h3 {
+    color: orange;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+div#resultadox p {
+    padding: 5px;
+}
+
+section p {
+    line-height: 1.5;
+}
+
+div#botoes {
+    display: flex;
+    gap: 20px;
+}
+
+div#botoes button.btn {
+    width: 100%;
+    max-width: 430px;
+    padding: 15px;
+    color: rgb(14, 14, 75);
+    background-color: orange;
+    font-size: 12pt;
+    font-weight: bolder;
+    border-radius: 10px;
+}
+div#botoes button.btn:hover{
+    background-color: rgb(14, 14, 75);
+    color: orange;
+    cursor: pointer;
+}
+
+footer {
+    background-color: rgb(14, 14, 75);
+    color: white;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    border-top: 4px solid orange;
+}

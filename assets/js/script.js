@@ -44,20 +44,21 @@ function calcular() {
         let x1 = (-b + Math.sqrt(delta)) / (2 * a);
         let x2 = (-b - Math.sqrt(delta)) / (2 * a);
         resultadox.innerHTML = `
+            <div class="coluna">
                 <h3>Cálculando Raiz de X1</h3>
             <p> <strong>X<sub>1</sub> = ${-b} + &radic; ${delta} / 2 • ${a} </strong></p>
             <p> <strong>X<sub>1</sub> = ${-b} + ${Math.sqrt(delta)} / ${2 * a} </strong></p>
             <p> <strong>X<sub>1</sub> = ${-b + Math.sqrt(delta)} / ${2 * a} </strong></p>
             <p> <strong>X<sub>1</sub> = ${x1} </strong></p>
-                
-            <div></div>
+            </div>
 
+            <div class="coluna">
                 <h3>Cálculando Raiz de X2</h3>
             <p> <strong>X<sub>2</sub> = ${-b} - &radic; ${delta} / 2 • ${a} </strong></p>
             <p> <strong>X<sub>2</sub> = ${-b} - ${Math.sqrt(delta)} / ${2 * a} </strong></p>
             <p> <strong>X<sub>2</sub> = ${-b - Math.sqrt(delta)} / ${2 * a} </strong></p>
             <p> <strong>X<sub>2</sub> = ${x2} </strong></p>
-          
+            </div>
                 `
     }
     return;

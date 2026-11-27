@@ -12,28 +12,40 @@
     <header>
         <h1>Sistema de Resolução de Equação do 2ºGrau</h1>
         <p>Este sistema dedica-se a ajudar estudandes de Matemática e não só, a aprendenrem a resolver execicios de
-            Equação. <br> <strong>OBS:</strong> Não é que já não terão trabalhos devem esforçar-se e <u>consultar com o
+            Equação.<strong>OBS:</strong> Não é que já não terão trabalhos devem esforçar-se e <u>consultar com o
                 programa se a vossa solução está correta</u>.</p>
     </header>
-    <main>
-        <p>
-            <label for="nome">Nome do Aluno: </label>
-            <input type="text" name="nome" id="nome" placeholder="Informe o seu nome ">
-        </p>
+    <main id="card-body">
+
         <section>
+            <h2>Dados do Estudande</h2>
+            <div class="dadosestudante">
+                <p>
+                    <label for="nome" class="labelDAES">Nome do Aluno: </label>
+                    <input type="text" class="inputDAES" name="nome" id="nome" placeholder="Informe o seu nome ">
+                </p>
+                <p>
+                    <label for="nome" class="labelDAES">Nome da Escola: </label>
+                    <input type="text" class="inputDAES" name="nome" id="nome" placeholder="Informe o seu nome ">
+                </p>
+                <p>
+                    <label for="nome" class="labelDAES">Nome do Aluno: </label>
+                    <input type="text" class="inputDAES" name="nome" id="nome" placeholder="Informe o seu nome ">
+                </p>
+            </div>
             <h2>Dados do Exercicio</h2>
-            <div>
+            <div class="dadosestudante">
                 <p>
-                    <label for="a">Valor de A:</label>
-                    <input type="number" name="valor-a" id="a" required>
+                    <label for="a" class="labelDAEX">Valor de A:</label>
+                    <input type="number" class="inputDAEX" name="valor-a" id="a" required>
                 </p>
                 <p>
-                    <label for="b">Valor de B:</label>
-                    <input type="number" name="valor-b" id="b" required>
+                    <label for="b" class="labelDAEX">Valor de B:</label>
+                    <input type="number" class="inputDAEX" name="valor-b" id="b" required>
                 </p>
                 <p>
-                    <label for="c">Valor de C:</label>
-                    <input type="number" name="valor-c" id="c" required>
+                    <label for="c" class="labelDAEX">Valor de C:</label>
+                    <input type="number" class="inputDAEX" name="valor-c" id="c" required>
                 </p>
             </div>
             <div>
@@ -52,14 +64,14 @@
                 <h2>Resultado de X1 e X2</h2>
                 <p>Neste blobo também aplicaremos as regras existentes.</p>
                 <a href="#">
-                    <img src="assets/imagens/formula-bhaskara-matematica.webp" alt="formula-bhaskara-matematica" width="200px"
-                        height="100px">
+                    <img src="assets/imagens/formula-bhaskara-matematica.webp" alt="formula-bhaskara-matematica"
+                        width="200px" height="100px">
                 </a>
                 <div id="resultadox">
 
                 </div>
             </div>
-            <div>
+            <div id="botoes">
                 <button type="button" class="btn" onclick="calcular()">Calcular</button>
                 <button type="button" class="btn" onclick="limpar()">Limpar</button>
             </div>
