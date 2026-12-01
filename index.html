@@ -5,77 +5,76 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="assets/css/style.css">
-    <title>Calculadora do 2ºGrau</title>
+    <title>Calculadora do 2º Grau</title>
 </head>
 
 <body>
     <header>
-        <h1>Sistema de Resolução de Equação do 2ºGrau</h1>
-        <p>Este sistema dedica-se a ajudar estudandes de Matemática e não só, a aprendenrem a resolver execicios de
-            Equação.<strong>OBS:</strong> Não é que já não terão trabalhos devem esforçar-se e <u>consultar com o
-                programa se a vossa solução está correta</u>.</p>
+        <h1>Sistema de Resolução de Equação do 2º Grau</h1>
+        <p>Este sistema dedica-se a ajudar estudantes de Matemática e não só, a aprenderem a resolver exercicios de
+            Equação.<strong>OBS:</strong> Não é que já não terão trabalhos, devem esforçar-se e <em>consultar com o
+                programa se a vossa solução está correta</em>.</p>
     </header>
-    <main id="card-body">
+    <main class="cartao">
 
-        <section>
-            <h2>Dados do Estudande</h2>
-            <div class="dadosestudante">
-                <p>
-                    <label for="nome" class="labelDAES">Nome do Aluno: </label>
-                    <input type="text" class="inputDAES" name="nome" id="nome" placeholder="Informe o seu nome ">
-                </p>
-                <p>
-                    <label for="nome" class="labelDAES">Nome da Escola: </label>
-                    <input type="text" class="inputDAES" name="nome" id="nome" placeholder="Informe o seu nome ">
-                </p>
-                <p>
-                    <label for="nome" class="labelDAES">Nome do Aluno: </label>
-                    <input type="text" class="inputDAES" name="nome" id="nome" placeholder="Informe o seu nome ">
-                </p>
-            </div>
-            <h2>Dados do Exercicio</h2>
-            <div class="dadosestudante">
-                <p>
-                    <label for="a" class="labelDAEX">Valor de A:</label>
-                    <input type="number" class="inputDAEX" name="valor-a" id="a" required>
-                </p>
-                <p>
-                    <label for="b" class="labelDAEX">Valor de B:</label>
-                    <input type="number" class="inputDAEX" name="valor-b" id="b" required>
-                </p>
-                <p>
-                    <label for="c" class="labelDAEX">Valor de C:</label>
-                    <input type="number" class="inputDAEX" name="valor-c" id="c" required>
-                </p>
-            </div>
-            <div>
+        <form id="formulario">
+
+            <section>
+                <h2>Dados do Estudande</h2>
+                <div class="campo">
+                    <label for="nome-aluno" class="rotulo-nome">Nome do Aluno:</label>
+                    <input type="text" class="entrada-texto" name="nome-aluno" id="nome-aluno"
+                        placeholder="Informe o seu nome ">
+                </div>
+                <div class="campo">
+                    <label for="nome-escola" class="rotulo-nome">Nome da Escola: </label>
+                    <input type="text" class="entrada-texto" name="nome-escola" id="nome-escola"
+                        placeholder="Informe o nome da escola">
+                </div>
+            </section>
+
+            <section>
+                <h2>Dados do Exercício</h2>
+                <div class="campo">
+                    <label for="a" class="rotulo-valor">Valor de A:</label>
+                    <input type="number" class="entrada-numero" name="valor-a" id="a" step="any" required>
+                </div>
+                <div class="campo">
+                    <label for="b" class="rotulo-valor">Valor de B:</label>
+                    <input type="number" class="entrada-numero" name="valor-b" id="b" step="any" required>
+                </div>
+                <div class="campo">
+                    <label for="c" class="rotulo-valor">Valor de C:</label>
+                    <input type="number" class="entrada-numero" name="valor-c" id="c" step="any" required>
+                </div>
+            </section>
+
+            <section>
                 <h2>Resultado de Delta</h2>
-                <p>Neste bloco, ou seja, segundo passo aplica-se as regras para o cálculo de Delta, <b>convem estar
-                        atendo aos resultados</b> </p>
-                <h3>Formula Abaixo &darr; :</h3>
-                <a href="#">
-                    <img src="assets/imagens/delta-formula.jpeg" alt="Formula de delta" width="150px" height="50px">
-                </a>
-                <div id="resultadod">
+                <p>Neste bloco, ou seja, segundo passo aplicam-se as regras para o cálculo de Delta. <b>Convém estar
+                        atendo aos resultados.</b> </p>
+                <h3>Fórmula Abaixo &darr; :</h3>
+                <img src="assets/imagens/delta-formula.jpeg"
+                    alt="Fórmula de Delta: b ao quadrado menos 4 vezes a vezes c" width="150" height="50">
+                <div id="resultadod" class="resultadod" aria-live="polite">
 
                 </div>
-            </div>
-            <div>
-                <h2>Resultado de X1 e X2</h2>
-                <p>Neste blobo também aplicaremos as regras existentes.</p>
-                <a href="#">
-                    <img src="assets/imagens/formula-bhaskara-matematica.webp" alt="formula-bhaskara-matematica"
-                        width="200px" height="100px">
-                </a>
-                <div id="resultadox">
+            </section>
 
-                </div>
+            <section>
+                    <h2>Resultado de X1 e X2</h2>
+                    <p>Neste blobo também aplicaremos as regras existentes.</p>
+                    <img src="assets/imagens/formula-bhaskara-matematica.webp" alt="Fórmula de Bhaskara: x igual a menos b, mais ou menos raiz de Delta, a dividir por 2a"
+                        width="200" height="100">
+                    <div id="resultadox" class="resultado resultado-raizes" aria-live="polite">
+                    </div>
+            </section>
+
+            <div class="botoes">
+                <button type="submit" class="btn">Calcular</button>
+                <button type="reset" class="btn">Limpar</button>
             </div>
-            <div id="botoes">
-                <button type="button" class="btn" onclick="calcular()">Calcular</button>
-                <button type="button" class="btn" onclick="limpar()">Limpar</button>
-            </div>
-        </section>
+        </form>
     </main>
     <footer>
         <p> &copy; Desenvolvido por Frederico Zito</p>

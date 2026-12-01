@@ -1,69 +1,110 @@
+// DECLARAÇÃO DE CONSTANTES
+
+const formulario = document.getElementById("formulario");
+const resultadod = document.getElementById("resultadod");
+const resultadox = document.getElementById("resultadox");
+
+
+// Mostra negativos entre parênteses: 3 -> "3" | -3 -> "(-3)"
+function par(numero) {
+    return numero < 0 ? `(${numero})` : `${numero}`;
+}
+// Arredonda a 3 casas e tira zeros à direita: 2.2364479775 -> 2.236
+function arredondar(numero) {
+    return Number(numero.toFixedo(3));
+}
+
+function limparResultados() {
+    resultadod.innerHTML = "";
+    resultadox.innerHTML = "";
+}
 
 function calcular() {
-    let a = document.getElementById("a").value;
-    let b = document.getElementById("b").value;
-    let c = document.getElementById("c").value;
-    let resultadod = document.getElementById("resultadod")
-    let resultadox = document.getElementById("resultadox")
-    let delta;
 
-    if (a == "" || b == "" || c == "") {
-        window.alert("[ERROR] - ! Todos os inputs devem estar preenchidos.");
+    // Começa sempre do zero, para nunca sobrar resultado do cálculo anterior
+
+    limparResultados();
+
+    // 1) Lê o texto antes de converter (Number("") dá 0 e esconderia o campo vazio)
+    const textoA = (document.getElementById("a").value);
+    const textoB = (document.getElementById("b").value);
+    const textoC = (document.getElementById("c").value);
+
+
+    if (textoA === "" || textoB === "" || textoC === "") {
+        window.alert("[ERROR] Os campos A, B e C devem estar preenchidos.");
         return;
     }
 
-    //Calculando delta
-    delta = (b * b) - 4 * a * c;
+    if (a === 0) {
+        window.alert("[ERROR] O valor de A deve ser diferente de zero.");
+        return;
+    }
+    // toFixed(10) evita que erros da vírgula flutuante (0.1 + 0.2 !== 0.3)
+    // transformem um Delta que devia ser 0 num número minúsculo
+
+    const delta = Number(((b * b) - 4 * a * c).toFixed(10));
+
+    // Os valores abaixo são sempre números (por causa do Number()),
+    // por isso é seguro usá-los dentro do innerHTML.
 
     resultadod.innerHTML = `
-            <p> <strong>&Delta; = ( ${b} <sup>2</sup> ) - 4 • ${a} • ${c} </strong></p>
-            <p> <strong>&Delta; = ${b * b} - 4 •  (${a} • ${c}) </strong></p>
-            <p> <strong>&Delta; = ${b * b} - 4 • ${a * c} </strong> </p>
-            <p> <strong>&Delta; = ${b * b} - (4 • ${a * c}) </strong> </p>
-            <p> <strong>&Delta; = ${b * b}  ${- 4 * a * c} </strong> </p>
+            <p> <strong>&Delta; = ( ${b}) <sup>2</sup> - 4 • ${par(a)} • ${par(c)} </strong></p>
+            <p> <strong>&Delta; = ${b * b} - 4 •  ${par(a * c)} </strong></p>
+            <p> <strong>&Delta; = ${b * b} - ${par(4 * a * c)} </strong> </p>
             <p> <strong>&Delta; = ${delta} </strong> </p>
 
             `
     if (delta < 0) {
-        window.alert("Delta Negativo, impossível Calcular a Raiz no Conjunto dos reais.");
-
+        window.alert("Delta Negativo, não existem raizes no Conjunto dos reais.");
         return;
     }
-    else if (delta === 0) {
+    if (delta === 0) {
 
-        let x = -b / 2 * a;
+        const x = -b / (2 * a);
+
         resultadox.innerHTML = `
-                <h3>Cálculando Raiz de X1 e X2</h3>
-            <p> <strong>X<sub>1/2</sub> = ${-b} / 2 • ${a} </strong></p>
-            <p> <strong>X<sub>1/2</sub> = ${-b} / ${2 * a}</strong></p>
-            <p> <strong>X<sub>1/2</sub> = ${x} </strong> </p>
-                `
+        <div class="coluna">
+                <h3>Cálculando Raiz X<sub>1/2</sub></h3>
+            <p> <strong>X<sub>1/2</sub> = ${par(-b)} / (2 • ${par(a)}) </strong></p>
+            <p> <strong>X<sub>1/2</sub> = ${par(-b)} / ${par(2 * a)}</strong></p>
+            <p> <strong>X<sub>1/2</sub> = ${arredondar(x)} </strong> </p>
+        </div>
+        `;
         return;
     }
-    else {
-        let x1 = (-b + Math.sqrt(delta)) / (2 * a);
-        let x2 = (-b - Math.sqrt(delta)) / (2 * a);
-        resultadox.innerHTML = `
+
+    // Delta > 0: duas raízes
+    const raiz = Math.sqrt(delta);
+    const x1 = (-b + raiz) / (2 * a);
+    const x2 = (-b - raiz) / (2 * a);
+
+    resultadox.innerHTML = `
             <div class="coluna">
-                <h3>Cálculando Raiz de X1</h3>
-            <p> <strong>X<sub>1</sub> = ${-b} + &radic; ${delta} / 2 • ${a} </strong></p>
-            <p> <strong>X<sub>1</sub> = ${-b} + ${Math.sqrt(delta)} / ${2 * a} </strong></p>
-            <p> <strong>X<sub>1</sub> = ${-b + Math.sqrt(delta)} / ${2 * a} </strong></p>
-            <p> <strong>X<sub>1</sub> = ${x1} </strong></p>
+                <h3>Cálculando Raiz de X <sub>1</sub></h3>
+            <p> <strong>X<sub>1</sub> = ${par(-b)} + &radic; ${delta} / (2 • ${par(a)}) </strong></p>
+            <p> <strong>X<sub>1</sub> = ${par(-b)} + ${raiz} / ${2 * a} </strong></p>
+            <p> <strong>X<sub>1</sub> = ${arredondar(-b + raiz)} / ${par(2 * a)} </strong></p>
+            <p> <strong>X<sub>1</sub> = ${arredondar(x1)} </strong></p>
             </div>
 
             <div class="coluna">
-                <h3>Cálculando Raiz de X2</h3>
-            <p> <strong>X<sub>2</sub> = ${-b} - &radic; ${delta} / 2 • ${a} </strong></p>
-            <p> <strong>X<sub>2</sub> = ${-b} - ${Math.sqrt(delta)} / ${2 * a} </strong></p>
-            <p> <strong>X<sub>2</sub> = ${-b - Math.sqrt(delta)} / ${2 * a} </strong></p>
-            <p> <strong>X<sub>2</sub> = ${x2} </strong></p>
+                <h3>Cálculando Raiz de X <sub>2</sub></h3>
+            <p> <strong>X<sub>2</sub> = ${par(-b)} - &radic; ${delta} / (2 • ${par(a)}) </strong></p>
+            <p> <strong>X<sub>2</sub> = ${par(-b)} - ${raiz} / ${2 * a} </strong></p>
+            <p> <strong>X<sub>2</sub> = ${arredondar(-b - raiz)} / ${par(2 * a)} </strong></p>
+            <p> <strong>X<sub>2</sub> = ${arredondar(x2)} </strong></p>
             </div>
                 `
-    }
-    return;
 
 }
-function limpar() {
-    window.location.reload();
-}
+//Botão Calcular (type="submit"): corre quando o formulário é submetido
+//mas só depois da validação nativa (required) passar.
+formulario.addEventListener("submit", function (evento) {
+    evento.preventDefault(); // Impede o envio/recarregamento da página
+    calcular();
+});
+
+//Botão Limpar (type="reset"): o navegador repõe os camps sozinho;
+// Só precisa-se de limpar os blocos de resultado.
+formulario.addEventListener("reset", limparResultados);
