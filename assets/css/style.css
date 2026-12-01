@@ -120,6 +120,7 @@ section p {
 
 .coluna {
     border: 2px solid var(--cor-destaque);
+    padding: 20px;
 }
 
 .coluna h3 {
